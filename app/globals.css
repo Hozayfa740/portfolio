@@ -1,0 +1,9 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:248 250 252;--card:255 255 255;--fg:15 23 42;--muted:71 85 105;--accent:3 105 161}
+.dark{--bg:6 10 20;--card:12 20 36;--fg:226 232 240;--muted:148 163 184;--accent:34 211 238}
+body{@apply bg-bg text-fg font-sans antialiased;
+background-image:linear-gradient(rgb(var(--accent)/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--accent)/.05) 1px,transparent 1px);background-size:40px 40px}
+.card{@apply rounded-lg border border-accent/20 bg-card p-5 transition hover:border-accent/60 hover:shadow-[0_0_24px_rgb(var(--accent)/.18)]}
+.chip{@apply rounded border border-accent/30 px-2 py-0.5 font-mono text-xs text-accent}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{@apply outline outline-2 outline-offset-2 outline-accent}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
