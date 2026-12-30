@@ -37,7 +37,7 @@ export default function Nav() {
           <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-[#d9bd8b] bg-[#0b0b0d] text-base font-extrabold text-white">M.H</span>
           <span>
             <span className="block font-bold leading-tight">Md. Hozayfa</span>
-            <span className="block text-sm text-muted">Cybersecurity student and builder</span>
+            <span className="block text-sm text-muted">Computer Science Graduate</span>
           </span>
         </Link>
         <ul className="flex items-center gap-1 overflow-x-auto text-sm">
