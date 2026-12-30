@@ -2,6 +2,8 @@
 import { useRef } from "react";
 import { profile } from "@/data/profile";
 
+const pages = [1, 2, 3];
+
 export default function PatentCard() {
   const p = profile.patent;
   const ref = useRef<HTMLDialogElement>(null);
@@ -13,12 +15,13 @@ export default function PatentCard() {
         <span className="mt-2 block text-sm text-muted">{p.role}, Application No. {p.number}, filed {p.filed}. Applicant: {p.applicant}</span>
         <span className="mt-3 block text-sm text-accent underline">View application</span>
       </button>
-      <dialog ref={ref} aria-label="Patent application" className="h-[90vh] w-[min(900px,95vw)] rounded-lg border border-accent/30 bg-card p-3 text-fg backdrop:bg-black/70">
-        <div className="mb-2 flex items-center justify-between text-sm">
-          <a href="/patent.pdf" target="_blank" rel="noreferrer" className="text-accent underline">Open in new tab</a>
-          <button type="button" onClick={() => ref.current?.close()}>Close</button>
+      <dialog ref={ref} aria-label="Patent application" className="max-h-[90vh] w-[min(900px,95vw)] overflow-y-auto rounded-lg border border-accent/30 bg-card p-3 text-fg backdrop:bg-black/70">
+        <div className="sticky top-0 mb-2 flex justify-end bg-card py-1">
+          <button type="button" onClick={() => ref.current?.close()} className="rounded border border-accent px-3 py-1 text-sm text-accent">Close</button>
         </div>
-        <iframe src="/patent.pdf" title="Patent application" className="h-[calc(100%-2rem)] w-full rounded bg-white" />
+        {pages.map((n) => (
+          <img key={n} src={`/patent-${n}.jpg`} alt={`Patent application page ${n}`} loading="lazy" className="mb-3 w-full rounded bg-white" />
+        ))}
       </dialog>
     </>
   );
