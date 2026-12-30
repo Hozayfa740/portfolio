@@ -34,10 +34,10 @@ export default function Nav() {
     <header className="sticky top-0 z-50 border-b border-fg/10 bg-bg/80 backdrop-blur">
       <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
         <Link href="/" className="flex shrink-0 items-center gap-3">
-  <span className="grid h-14 w-14 place-items-center rounded-full bg-[conic-gradient(from_210deg,#d9bd8b,#fff3d6,#8a6a35,#93c5fd,#d9bd8b)] p-[2px] shadow-[0_0_20px_rgb(147_197_253/.35)]">
+  <span className="grid h-14 w-14 place-items-center rounded-full bg-[conic-gradient(from_210deg,#d9bd8b,#fff3d6,#8a6a35,#4ade80,#d9bd8b)] p-[2px] shadow-[0_0_20px_rgb(147_197_253/.35)]">
     <span className="grid h-full w-full place-items-center rounded-full bg-[#0b0b0d]">
       <span className="bg-gradient-to-br from-white via-[#f1dcae] to-[#b8904f] bg-clip-text font-serif text-xl font-bold italic tracking-tighter text-transparent">
-        M<span className="text-[#93c5fd]">.</span>H
+        M<span className="text-[#4ade80]">.</span>H
       </span>
     </span>
   </span>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import Nav from "@/components/Nav";
 import { profile } from "@/data/profile";
 import "./globals.css";
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const sans = Poppins({ subsets: ["latin"], weight: ["400","500","600","700"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
