@@ -1,26 +1,24 @@
-"use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import { profile } from "@/data/profile";
-const lines = ["$ whoami", profile.name, "$ cat role.txt", profile.role];
+
 export default function Hero() {
-  const [text, setText] = useState("");
-  useEffect(() => {
-    const full = lines.join("\n");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setText(full); return; }
-    let i = 0;
-    const t = setInterval(() => { i += 1; setText(full.slice(0, i)); if (i >= full.length) clearInterval(t); }, 35);
-    return () => clearInterval(t);
-  }, []);
   return (
-    <section className="mx-auto max-w-5xl px-5 pb-10 pt-20">
-      <h1 className="sr-only">{profile.name} — {profile.role}</h1>
-      <pre aria-hidden className="min-h-[7rem] whitespace-pre-wrap font-mono text-lg text-accent sm:text-2xl">{text}<span className="animate-pulse">▌</span></pre>
-      <p className="mt-4 max-w-2xl text-muted">{profile.tagline}</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/#projects" className="rounded bg-accent px-4 py-2 font-semibold text-bg">View Projects</Link>
-        <a href="/Hozayfa_CV.pdf" download className="rounded border border-accent px-4 py-2 text-accent">Download CV</a>
-        <Link href="/#contact" className="rounded border border-accent/40 px-4 py-2">Contact</Link>
+    <section id="home" className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
+      <div>
+        <p className="inline-block rounded-full border border-accent/30 bg-card px-4 py-2 font-mono text-xs text-accent">{profile.role}</p>
+        <h1 className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl">
+          Md.<br /><span className="text-accent">Hozayfa</span>
+        </h1>
+        <p className="mt-6 max-w-md text-lg text-muted">{profile.tagline}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/#projects" className="rounded-full bg-black px-6 py-3 font-semibold text-white">View projects</Link>
+          <a href="/Hozayfa_CV.pdf" download className="rounded-full border border-fg/20 bg-fg/5 px-6 py-3">Download CV</a>
+        </div>
+      </div>
+      <div className="relative mx-auto aspect-[4/5] w-full max-w-sm">
+        <Image src="/me.jpg" alt={profile.name} fill priority sizes="(max-width: 768px) 90vw, 384px"
+          className="object-cover object-top [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_75%)]" />
       </div>
     </section>
   );

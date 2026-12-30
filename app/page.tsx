@@ -4,11 +4,11 @@ import Section from "@/components/Section";
 import HashPlayground from "@/components/HashPlayground";
 import ProjectGrid from "@/components/ProjectGrid";
 import GitHubRepos from "@/components/GitHubRepos";
+import PatentCard from "@/components/PatentCard";
 import ContactForm from "@/components/ContactForm";
 import { profile, skills, achievements } from "@/data/profile";
 import { projects } from "@/data/projects";
 export default function Home() {
-  const p = profile.patent;
   return (
     <>
       <Hero />
@@ -22,11 +22,7 @@ export default function Home() {
         <div className="card"><h3 className="font-semibold">{profile.education.degree}</h3><p className="text-muted">{profile.education.school} · {profile.education.period}</p><p className="font-mono text-sm text-accent">{profile.education.detail}</p></div>
       </Section>
       <Section id="patent" title="Patent">
-        <div className="card border-accent/60">
-          <span className="chip">{p.status}</span>
-          <h3 className="mt-3 font-semibold">{p.title}</h3>
-          <p className="mt-2 text-sm text-muted">{p.role} · Application No. {p.number} · Filed {p.filed} · Applicant: {p.applicant}</p>
-        </div>
+        <PatentCard />
       </Section>
       <Section id="projects" title="Projects"><ProjectGrid projects={projects} /></Section>
       <Section id="playground" title="Hash Playground"><HashPlayground /></Section>
